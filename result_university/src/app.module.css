@@ -1,0 +1,98 @@
+.container {
+    margin: 0 auto;
+    max-width: 1140px;
+}
+
+.color_white {
+    color: white;
+}
+
+.text_center {
+    text-align: center;
+}
+
+.calculator {
+    background-color: #282A2A;
+    width: 200px;
+    margin: 0 auto;
+    padding: 10px 4px;
+    border-radius: 10px;
+    border: 1px solid #6C6C6C;
+    display: flex;
+    flex-direction: column;
+}
+
+.display {
+    color: #A7A7A7;
+    padding: 10px;
+    text-align: right;
+    font-size: 24px;
+}
+
+.display-value {
+    float: right;
+}
+
+.result {
+    color: white;
+}
+
+.control-panel {
+    display: flex;
+    flex-direction: row;
+}
+
+.digits {
+    width: calc(100% - 25%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.calc-button {
+    width: 42px;
+    height: 42px;
+    margin-top: 8px;
+    color: #EFEFEF;
+
+    border: none;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+
+}
+
+.digit:hover {
+    background-color: #797980;
+}
+
+.digit {
+    font-size: 16px;
+    background-color: #565657;
+}
+
+.operator {
+    font-size: 20px;
+    font-weight: normal;
+    background-color: #FF9500;
+}
+
+.operator:hover, .reset:hover {
+    background-color: rgba(255, 149, 0, 0.76);
+}
+
+
+.reset {
+    background-color: #FF9500;
+    font-size: 16px;
+}
+
+.operators {
+    width: 25%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
