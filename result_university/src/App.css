@@ -1,42 +1,246 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* Контейнер */
+.container {
+	width: 100%;
+	max-width: 450px;
+	margin: 0 auto;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* Карточка игры */
+.game-card {
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(10px);
+	border-radius: 20px;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+	overflow: hidden;
+	transition: transform 0.3s ease;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.game-card:hover {
+	transform: translateY(-5px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Заголовок */
+.game-header {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	padding: 25px;
+	text-align: center;
 }
 
-.card {
-  padding: 2em;
+.game-title {
+	color: white;
+	font-size: 2rem;
+	font-weight: 700;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+	letter-spacing: 1px;
 }
 
-.read-the-docs {
-  color: #888;
+/* Контент игры */
+.game-content {
+	padding: 30px;
+	display: flex;
+	flex-direction: column;
+	gap: 25px;
+}
+
+/* Информационная панель */
+.info-panel {
+	text-align: center;
+	padding: 15px 20px;
+	background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+	border-radius: 12px;
+	box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+}
+
+.game-status {
+	color: white;
+	font-size: 1.2rem;
+	font-weight: 600;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Игровое поле */
+.game-board {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: repeat(3, 1fr);
+	gap: 8px;
+	padding: 20px;
+	background: linear-gradient(135deg, #e3ffe7 0%, #d9e7ff 100%);
+	border-radius: 15px;
+	box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Клетки игрового поля */
+.cell {
+	aspect-ratio: 1;
+	border: none;
+	border-radius: 10px;
+	background: white;
+	font-size: 2.5rem;
+	font-weight: bold;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 80px;
+}
+
+.cell:hover {
+	transform: scale(1.05);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Стили для X и O */
+/* X - всегда синий градиент */
+.cell.x-cell {
+	background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+	color: white;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* O - всегда красно-оранжевый градиент */
+.cell.o-cell {
+	background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+	color: white;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Пустые клетки */
+.cell:empty {
+	background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.cell:empty:hover {
+	background: linear-gradient(135deg, #fed7aa 0%, #faa356 100%);
+}
+
+/* Кнопка начать заново */
+.reset-button {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border: none;
+	padding: 15px 30px;
+	border-radius: 12px;
+	font-size: 1.1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.reset-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+	background: linear-gradient(135deg, #5a6fd8 0%, #6b4190 100%);
+}
+
+.reset-button:active {
+	transform: translateY(0);
+}
+
+/* Состояния победы и ничьи */
+.info-panel.winner {
+	background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+	animation: victory-pulse 2s infinite;
+}
+
+.info-panel.draw {
+	background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+}
+
+
+/* Позиционирование для игрового поля */
+.game-board {
+	position: relative;
+}
+
+/* Анимация пульсации для кнопки */
+.pulse {
+	animation: button-pulse 2s infinite;
+}
+
+
+/* Адаптивность */
+@media (max-width: 480px) {
+	.container {
+		padding: 10px;
+	}
+
+	.game-title {
+		font-size: 1.6rem;
+	}
+
+	.game-content {
+		padding: 20px;
+		gap: 20px;
+	}
+
+	.cell {
+		font-size: 2rem;
+		min-height: 70px;
+	}
+
+	.game-status {
+		font-size: 1rem;
+	}
+
+}
+
+/* Анимации */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.game-card {
+	animation: fadeIn 0.6s ease-out;
+}
+
+.cell {
+	animation: fadeIn 0.4s ease-out;
+}
+
+.cell:nth-child(1) { animation-delay: 0.1s; }
+.cell:nth-child(2) { animation-delay: 0.15s; }
+.cell:nth-child(3) { animation-delay: 0.2s; }
+.cell:nth-child(4) { animation-delay: 0.25s; }
+.cell:nth-child(5) { animation-delay: 0.3s; }
+.cell:nth-child(6) { animation-delay: 0.35s; }
+.cell:nth-child(7) { animation-delay: 0.4s; }
+.cell:nth-child(8) { animation-delay: 0.45s; }
+.cell:nth-child(9) { animation-delay: 0.5s; }
+
+/* Новые анимации для победных состояний */
+@keyframes victory-pulse {
+	0%, 100% {
+		transform: scale(1);
+		box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+	}
+	50% {
+		transform: scale(1.05);
+		box-shadow: 0 6px 25px rgba(79, 172, 254, 0.6);
+	}
+}
+
+
+
+@keyframes button-pulse {
+	0%, 100% {
+		transform: scale(1);
+		box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+	}
+	50% {
+		transform: scale(1.05);
+		box-shadow: 0 8px 30px rgba(102, 126, 234, 0.7);
+	}
 }
